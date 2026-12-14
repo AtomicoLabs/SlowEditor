@@ -40,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
+          git fetch origin "refs/tags/${tag}:refs/tags/${tag}" --force
           notes="$(git for-each-ref "refs/tags/${tag}" --format='%(contents)')"
           if [ -z "$notes" ]; then
             notes="SlowEditor ${tag}"
